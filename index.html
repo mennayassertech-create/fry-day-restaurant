@@ -19,7 +19,6 @@
             --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
-        /* إعدادات عامة */
         body {
             font-family: 'Cairo', sans-serif;
             margin: 0;
@@ -28,31 +27,31 @@
             color: var(--text-color);
             overflow-x: hidden;
             scroll-behavior: smooth;
+            padding-bottom: 90px;
         }
 
-        /* ضبط الصور لتتطابق تلقائياً مع حجم شاشة الموبايل */
         img {
             max-width: 100%;
             height: auto;
             display: block;
         }
 
-        /* ضبط الحاويات لتعمل بشكل ممتاز على الهواتف */
         .container {
-            width: 95%;
-            padding: 0 10px;
+            width: 90%;
+            max-width: 1200px;
             margin: 20px auto;
+            padding: 0 20px;
         }
 
-        /* أزرار التواصل العائمة (Floating Buttons) */
+        /* أزرار التواصل العائمة */
         .floating-buttons {
             position: fixed;
-            bottom: 25px;
+            bottom: 95px;
             right: 25px;
             display: flex;
             flex-direction: column;
             gap: 15px;
-            z-index: 9999;
+            z-index: 9998;
         }
 
         .float-btn {
@@ -87,7 +86,6 @@
             margin: 0;
         }
 
-        /* حركات التحميل (Animations) */
         @keyframes fadeInUp {
             from {
                 opacity: 0;
@@ -97,16 +95,6 @@
             to {
                 opacity: 1;
                 transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-
-            to {
-                opacity: 1;
             }
         }
 
@@ -122,35 +110,32 @@
             }
         }
 
-        /* الهيدر (شريط التنقل) */
-        /* الهيدر المحدث لدمج اللوجو بسلاسة */
         header {
             background-color: #fffbf0;
-            /* نفس لون خلفية الموقع */
             text-align: center;
-            padding: 25px;
+            padding: 20px 0;
             width: 100%;
         }
 
-
         header img {
-            max-width: 160px;
-            height: auto;
+            width: 110px;
+            height: 110px;
+            object-fit: cover;
             border-radius: 50%;
             display: inline-block;
-            background: transparent;
-            /* إلغاء أي خلفية افتراضية */
-            mix-blend-mode: multiply;
-            /* هذه الخاصية السحرية تخفي اللون الأبيض تماماً لو اللوجو خلفيته بيضاء وتدمجه مع الخلفية الكريمي! */
+            border: 4px solid var(--secondary-color);
+            /* إطار بلون مميز يبرز اللوجو */
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+            /* ظل نعم يدي عمق وشياكة للصورة */
             transition: var(--transition);
         }
 
         header img:hover {
-            transform: scale(1.05);
+            transform: scale(1.08) rotate(3deg);
+            /* حركة لطيفة جداً لما الماوس يجي عليه */
         }
 
 
-        /* الصورة الرئيسية (Hero) */
         .hero-section {
             position: relative;
             height: 70vh;
@@ -199,14 +184,6 @@
             opacity: 0;
         }
 
-        /* حاوية الأقسام */
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 50px auto;
-        }
-
-        /* أوقات العمل */
         .hours-card {
             background: linear-gradient(135deg, var(--primary-color), #a00d14);
             color: white;
@@ -255,20 +232,13 @@
             transform: translateY(-5px);
         }
 
-        .social-icons a.tiktok:hover {
-            background-color: #000000;
-            border: 1px solid #fff;
-            transform: translateY(-5px);
-        }
-
         .section-title {
             text-align: center;
             font-size: 2.5rem;
             font-weight: 900;
             color: var(--primary-color);
-            margin-bottom: 40px;
+            margin: 50px 0 30px 0;
             position: relative;
-            animation: fadeInUp 1s ease forwards;
         }
 
         .section-title::after {
@@ -281,7 +251,6 @@
             border-radius: 2px;
         }
 
-        /* معرض الصور (Gallery) - هنا السحر والـ Hover */
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -293,21 +262,7 @@
             border-radius: 15px;
             overflow: hidden;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            animation: fadeInUp 1s ease forwards 0.2s;
-            opacity: 0;
             cursor: pointer;
-        }
-
-        .gallery-item:nth-child(2) {
-            animation-delay: 0.4s;
-        }
-
-        .gallery-item:nth-child(3) {
-            animation-delay: 0.6s;
-        }
-
-        .gallery-item:nth-child(4) {
-            animation-delay: 0.8s;
         }
 
         .gallery-item img {
@@ -351,93 +306,227 @@
             transform: translateY(0);
         }
 
-        /* المنيو النصي - تصميم عصري للكروت */
-        .menu-text-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 40px;
-        }
-
-        .menu-category {
+        /* --- المنيو التفاعلي --- */
+        .interactive-menu-container {
             background: white;
             border-radius: 20px;
-            padding: 30px 20px;
+            padding: 30px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-            border-top: 5px solid var(--secondary-color);
-            transition: var(--transition);
-            position: relative;
+            margin-bottom: 60px;
         }
 
-        .menu-category:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(209, 18, 27, 0.15);
+        .menu-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .menu-card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .menu-card:hover {
             border-color: var(--primary-color);
+            box-shadow: 0 8px 25px rgba(209, 18, 27, 0.1);
+            transform: translateY(-5px);
         }
 
-        .menu-category h3 {
-            background-color: var(--primary-color);
-            color: white;
-            padding: 10px 25px;
-            border-radius: 30px;
-            display: block;
-            margin: -50px auto 30px auto;
-            text-align: center;
-            width: fit-content;
-            font-size: 1.4rem;
-            box-shadow: 0 4px 10px rgba(209, 18, 27, 0.4);
-            transition: var(--transition);
-        }
-
-        .menu-category:hover h3 {
-            background-color: var(--secondary-color);
-            transform: scale(1.05);
-        }
-
-        .menu-item {
-            padding: 15px 0;
-            border-bottom: 1px dashed #eee;
-            transition: var(--transition);
-        }
-
-        .menu-item:hover {
-            padding-right: 10px;
-            /* حركة خفيفة لليمين عند الهوفر */
-        }
-
-        .menu-item:last-child {
-            border-bottom: none;
-        }
-
-        .menu-item-header {
-            font-size: 1.2rem;
-            font-weight: 900;
+        .item-info h4 {
+            font-size: 1.15rem;
             color: var(--primary-color);
             margin-bottom: 5px;
+            font-weight: 900;
         }
 
-        .menu-item-desc {
-            font-size: 0.95rem;
-            color: #777;
+        .item-info p {
+            font-size: 0.85rem;
+            color: #666;
             margin-bottom: 10px;
+            line-height: 1.5;
         }
 
-        .menu-item-prices {
-            font-size: 0.9rem;
-            font-weight: 700;
-            background-color: var(--light-bg);
-            padding: 5px 10px;
+        .item-options-select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
             border-radius: 8px;
-            display: inline-block;
-            color: #555;
-            border: 1px solid #eee;
+            margin-bottom: 12px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            outline: none;
+            background: var(--light-bg);
         }
 
-        .menu-item-prices span {
-            color: var(--primary-color);
+        .item-price {
+            font-weight: 900;
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .item-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--light-bg);
+            padding: 8px 12px;
+            border-radius: 10px;
+        }
+
+        .qty-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .qty-btn:hover {
+            background: var(--secondary-color);
+            color: var(--dark-bg);
+            transform: scale(1.1);
+        }
+
+        .qty-display {
+            font-weight: 900;
+            font-size: 1.1rem;
+        }
+
+        .customer-form {
+            background: var(--light-bg);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .branch-toggle {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .branch-toggle label {
+            cursor: pointer;
+            font-weight: 900;
+            font-size: 1.1rem;
+        }
+
+        .field {
+            margin-bottom: 15px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .field input,
+        .field textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
             font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+            box-sizing: border-box;
         }
 
-        /* قسم الفروع */
+        .field input:focus,
+        .field textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 8px rgba(209, 18, 27, 0.2);
+        }
+
+        .field textarea {
+            resize: vertical;
+            height: 80px;
+        }
+
+        .empty-note {
+            text-align: center;
+            color: #888;
+            font-weight: 700;
+            padding: 15px;
+            background: #fff;
+            border-radius: 10px;
+            border: 2px dashed #ddd;
+        }
+
+        .cart-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--dark-bg);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.2);
+            z-index: 9999;
+            box-sizing: border-box;
+        }
+
+        .cart-info {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: 900;
+        }
+
+        .cart-total span {
+            color: var(--secondary-color);
+        }
+
+        .btn-order {
+            background-color: #25d366;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 900;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-order:disabled {
+            background-color: #555;
+            cursor: not-allowed;
+            box-shadow: none;
+            opacity: 0.6;
+        }
+
+        .btn-order:not(:disabled):hover {
+            transform: scale(1.05);
+            background-color: #20ba5a;
+        }
+
         .branches-container {
             display: flex;
             flex-wrap: wrap;
@@ -473,18 +562,30 @@
             box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
         }
 
-        .branch-card:hover::before {
-            height: 10px;
-            background: var(--secondary-color);
-        }
-
         .branch-card h3 {
             font-size: 1.6rem;
             color: var(--primary-color);
             margin-bottom: 15px;
         }
 
-        /* قسم آراء العملاء */
+        .phone {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            direction: ltr;
+            display: inline-block;
+            background: #fff0f0;
+            padding: 8px 15px;
+            border-radius: 10px;
+            margin: 5px;
+            transition: var(--transition);
+        }
+
+        .phone:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
         .testimonials-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -498,49 +599,40 @@
             padding: 30px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
             transition: var(--transition);
-            position: relative;
             border-right: 5px solid var(--secondary-color);
         }
 
         .testimonial-card:hover {
             transform: translateY(-8px);
             box-shadow: 0 15px 35px rgba(209, 18, 27, 0.1);
-            border-color: var(--primary-color);
         }
 
         .client-name {
             font-weight: 900;
             color: var(--primary-color);
             font-size: 1.1rem;
-            margin-bottom: 5px;
+            margin-top: 10px;
         }
 
         .client-review {
             font-size: 0.95rem;
             color: #666;
             line-height: 1.6;
-            margin-top: 10px;
         }
 
         .stars {
             color: #f7a800;
             font-size: 1.1rem;
             letter-spacing: 2px;
+            margin-bottom: 5px;
         }
 
-        /* قسم الخريطة والموقع */
         .map-section {
             background: white;
             border-radius: 20px;
             padding: 30px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
             text-align: center;
-            transition: var(--transition);
-            margin-top: 20px;
-        }
-
-        .map-section:hover {
-            box-shadow: 0 15px 40px rgba(209, 18, 27, 0.1);
         }
 
         .map-btn {
@@ -563,26 +655,6 @@
             transform: scale(1.05);
         }
 
-        .phone {
-            font-size: 1.2rem;
-            font-weight: 900;
-            color: var(--primary-color);
-            direction: ltr;
-            display: inline-block;
-            background: #fff0f0;
-            padding: 8px 15px;
-            border-radius: 10px;
-            margin: 5px;
-            transition: var(--transition);
-        }
-
-        .phone:hover {
-            background: var(--primary-color);
-            color: white;
-            transform: scale(1.05);
-        }
-
-        /* الفوتر */
         footer {
             background-color: var(--dark-bg);
             color: white;
@@ -601,7 +673,6 @@
 
 <body>
 
-    <!-- أزرار التواصل العائمة (واتساب + ماسنجر) -->
     <div class="floating-buttons">
         <a href="https://wa.me/201093901919" target="_blank" class="float-btn whatsapp" title="تواصل عبر الواتساب">
             <i class="fa-brands fa-whatsapp"></i>
@@ -616,7 +687,6 @@
         <img src="img/logo.jpg" alt="لوجو مطعم فرايداي">
     </header>
 
-    <!-- الصورة الرئيسية -->
     <section class="hero-section">
         <img src="img/hero.jpeg" alt="أشهى برجر من فرايداي">
         <div class="hero-content">
@@ -627,194 +697,116 @@
 
     <div class="container">
 
-        <!-- قسم أوقات العمل -->
         <div class="hours-card">
             🕒 نحن في خدمتك طوال أيام الأسبوع من الساعة <span>11 صباحاً</span> وحتى الساعة <span>4 صباحاً</span>
         </div>
 
-        <!-- قسم معرض الصور (تغذية بصرية) -->
         <section style="margin-bottom: 80px;">
             <h2 class="section-title">أطباقنا تخطف العين</h2>
             <div class="gallery-grid">
-                <div class="gallery-item">
-                    <img src="img/1.jpeg" alt="وجبة برستيد">
+                <div class="gallery-item"><img src="img/1.jpeg" alt="وجبة برستيد">
                     <div class="gallery-overlay"><span>وجبة برستيد مقرمشة</span></div>
                 </div>
-                <div class="gallery-item">
-                    <img src="img/2.jpeg" alt="ريزبو">
+                <div class="gallery-item"><img src="img/2.jpeg" alt="ريزبو">
                     <div class="gallery-overlay"><span>ريزبو فرايداي صوص</span></div>
                 </div>
-                <div class="gallery-item">
-                    <img src="img/3.jpeg" alt="من جوة">
+                <div class="gallery-item"><img src="img/3.jpeg" alt="من جوة">
                     <div class="gallery-overlay"><span>قرمشة الفراخ من جوة</span></div>
                 </div>
-                <div class="gallery-item">
-                    <img src="img/4.jpeg" alt="استربس">
+                <div class="gallery-item"><img src="img/4.jpeg" alt="استربس">
                     <div class="gallery-overlay"><span>استربس نار ولسعة</span></div>
                 </div>
-                <div class="gallery-item">
-                    <img src="img/5.jpeg" alt="بولات ريزبو">
+                <div class="gallery-item"><img src="img/5.jpeg" alt="بولات ريزبو">
                     <div class="gallery-overlay"><span>عروض ريزبو العائلية</span></div>
                 </div>
-                <div class="gallery-item">
-                    <img src="img/6.jpeg" alt="باربكيو">
+                <div class="gallery-item"><img src="img/6.jpeg" alt="باربكيو">
                     <div class="gallery-overlay"><span>ريزبو باربكيو</span></div>
                 </div>
-                <div class="gallery-item">
-                    <img src="img/7.jpeg" alt="برجر">
+                <div class="gallery-item"><img src="img/7.jpeg" alt="برجر">
                     <div class="gallery-overlay"><span>دبل برجر مشبع</span></div>
                 </div>
-                <div class="gallery-item">
-                    <img src="img/8.jpeg" alt="المركب">
+                <div class="gallery-item"><img src="img/8.jpeg" alt="المركب">
                     <div class="gallery-overlay"><span>سفرة فرايداي النيلية</span></div>
                 </div>
-                <div class="gallery-item">
-                    <img src="img/9.jpeg" alt="وجبات">
+                <div class="gallery-item"><img src="img/9.jpeg" alt="وجبات">
                     <div class="gallery-overlay"><span>وجبات العيلة المتكاملة</span></div>
                 </div>
             </div>
         </section>
 
-        <!-- قسم المنيو الكامل -->
+        <!-- المنيو التفاعلي الشامل -->
         <section style="margin-bottom: 80px;">
-            <h2 class="section-title">منيو FRY DAY الكامل</h2>
-            <div class="menu-text-container">
+            <h2 class="section-title">اطلب أوردرك أونلاين</h2>
+            <div class="interactive-menu-container">
 
-                <!-- 1. ركن الوجبات -->
-                <div class="menu-category">
-                    <h3>ركن الوجبات</h3>
-                    <div class="menu-item">
-                        <div class="menu-item-header">ربع فرخة بروستيد</div>
-                        <p class="menu-item-desc">2 قطعة دجاج - بطاطس - 1 خبز - 1 ثومية - 1 كاتشب</p>
-                        <div class="menu-item-prices">ورك: <span>120 ج</span> | صدر: <span>130 ج</span></div>
-                    </div>
-                    <div class="menu-item">
-                        <div class="menu-item-header">وجبة البيك</div>
-                        <p class="menu-item-desc">4 قطعة دجاج - بطاطس - 2 خبز - 1 ثومية - 2 كاتشب - كولسلو</p>
-                        <div class="menu-item-prices">السعر: <span>225 ج</span></div>
-                    </div>
-                    <div class="menu-item">
-                        <div class="menu-item-header">وجبة زنجر 3 قطع</div>
-                        <p class="menu-item-desc">بطاطس - 1 أرز - 1 خبز - 1 ثومية - كاتشب</p>
-                        <div class="menu-item-prices">السعر: <span>145 ج</span></div>
-                    </div>
-                    <div class="menu-item">
-                        <div class="menu-item-header">وجبة زنجر 5 قطع</div>
-                        <p class="menu-item-desc">بطاطس - 1 أرز - 1 خبز - 1 ثومية - كاتشب</p>
-                        <div class="menu-item-prices">السعر: <span>200 ج</span></div>
-                    </div>
-                </div>
+                <h3 style="color: var(--primary-color); margin-bottom: 15px; font-weight: 900;">ركن السندوتشات</h3>
+                <div class="menu-list" id="menu-sandwiches"></div>
 
-                <!-- 2. ركن السندوتشات -->
-                <div class="menu-category">
-                    <h3>ركن السندوتشات</h3>
-                    <div class="menu-item">
-                        <div class="menu-item-header">زنجر فرايداي</div>
-                        <p class="menu-item-desc">صدور الدجاج المقلية الغارقة في صوص فرايداي المميز مع صوص الشيدر والخس
-                            والطماطم</p>
-                        <div class="menu-item-prices">ساندوتش: <span>100 ج</span> | ساندوتش + بطاطس: <span>120 ج</span>
-                            | كومبو: <span>130 ج</span></div>
-                    </div>
-                    <div class="menu-item">
-                        <div class="menu-item-header">زنجر تشيز لافرز</div>
-                        <p class="menu-item-desc">صدور الدجاج المقلية مع صوص الرانش وصوص اكسترا شيدر والخس والطماطم</p>
-                        <div class="menu-item-prices">ساندوتش: <span>100 ج</span> | ساندوتش + بطاطس: <span>120 ج</span>
-                            | كومبو: <span>130 ج</span></div>
-                    </div>
-                    <div class="menu-item">
-                        <div class="menu-item-header">زنجر هالبينو</div>
-                        <p class="menu-item-desc">صدور الدجاج المقلية مع صوص السويت شيلي و الشيدر و الهالبينو والخس
-                            والطماطم</p>
-                        <div class="menu-item-prices">ساندوتش: <span>100 ج</span> | ساندوتش + بطاطس: <span>120 ج</span>
-                            | كومبو: <span>130 ج</span></div>
-                    </div>
-                    <div class="menu-item">
-                        <div class="menu-item-header">زنجر كلاسيك</div>
-                        <p class="menu-item-desc">صدور الدجاج المقلية مع صوص الشيدر والمايونيز والخس والطماطم</p>
-                        <div class="menu-item-prices">ساندوتش: <span>95 ج</span> | ساندوتش + بطاطس: <span>115 ج</span> |
-                            كومبو: <span>125 ج</span></div>
-                    </div>
-                </div>
+                <h3 style="color: var(--primary-color); margin: 30px 0 15px 0; font-weight: 900;">ركن الوجبات</h3>
+                <div class="menu-list" id="menu-meals"></div>
 
-                <!-- 3. ركن الفتة -->
-                <div class="menu-category">
-                    <h3>ركن الفتة</h3>
-                    <div class="menu-item">
-                        <div class="menu-item-header">فتة زنجر باربيكيو</div>
-                        <p class="menu-item-desc">أرز - باربيكيو - زنجر</p>
-                        <div class="menu-item-prices">صغير: <span>100 ج</span> | كبير: <span>140 ج</span></div>
-                    </div>
-                    <div class="menu-item">
-                        <div class="menu-item-header">فتة زنجر بصوص الشيدر</div>
-                        <p class="menu-item-desc">أرز - صوص الشيدر - زنجر</p>
-                        <div class="menu-item-prices">صغير: <span>100 ج</span> | كبير: <span>140 ج</span></div>
-                    </div>
-                    <div class="menu-item">
-                        <div class="menu-item-header">فتة زنجر بصوص الرانش</div>
-                        <p class="menu-item-desc">أرز - صوص الرانش - زنجر</p>
-                        <div class="menu-item-prices">صغير: <span>100 ج</span> | كبير: <span>140 ج</span></div>
-                    </div>
-                    <div class="menu-item">
-                        <div class="menu-item-header">فتة زنجر بصوص السويت شيلي</div>
-                        <p class="menu-item-desc">أرز - صوص السويت شيلي - زنجر</p>
-                        <div class="menu-item-prices">صغير: <span>100 ج</span> | كبير: <span>140 ج</span></div>
-                    </div>
-                </div>
+                <h3 style="color: var(--primary-color); margin: 30px 0 15px 0; font-weight: 900;">ركن الفتة</h3>
+                <div class="menu-list" id="menu-fatta"></div>
 
-                <!-- 4. بوكس القرمشة والإضافات -->
-                <div class="menu-category">
-                    <h3>بوكس القرمشة والإضافات</h3>
-                    <div class="menu-item">
-                        <div class="menu-item-header">بوكس القرمشة</div>
-                        <p class="menu-item-desc">ميني ساندوتش فرايد تشيكن بصوصات مختلفة مع كاتشب وبطاطس محمرة</p>
-                        <div class="menu-item-prices">السعر: <span>175 ج</span></div>
+                <h3 style="color: var(--primary-color); margin: 30px 0 15px 0; font-weight: 900;">الإضافات الجانبية</h3>
+                <div class="menu-list" id="menu-extras"></div>
+
+                <div class="customer-form">
+                    <h3 style="text-align: center; color: var(--primary-color); margin-bottom: 20px; font-weight: 900;">
+                        بيانات التوصيل</h3>
+
+                    <div class="branch-toggle">
+                        <label><input type="radio" name="branch" value="فرع المحمودية" checked><span>📍 فرع
+                                المحمودية</span></label>
+                        <label><input type="radio" name="branch" value="فرع رشيد"><span>📍 فرع رشيد</span></label>
                     </div>
-                    <div class="menu-item" style="margin-top: 15px;">
-                        <div class="menu-item-header" style="font-size: 1.1rem;">الإضافات الجانبية:</div>
-                        <p class="menu-item-desc" style="line-height: 1.8;">
-                            قطعة استربس: <b>35 ج</b> | أرز بسمتي: <b>25 ج</b> | سويت شيلي: <b>25 ج</b> | صوص شيدر: <b>30
-                                ج</b><br>
-                            1 عيش كايزر: <b>5 ج</b> | باربيكيو: <b>20 ج</b> | باكيت بطاطس: <b>30 ج</b> | رانش: <b>25
-                                ج</b><br>
-                            تشيزي فرايز: <b>50 ج</b> | كول سلو: <b>15 ج</b> | ثومية: <b>10 ج</b>
-                        </p>
+
+                    <div class="field">
+                        <label for="name">الاسم</label>
+                        <input id="name" type="text" placeholder="اكتب اسمك">
                     </div>
+                    <div class="field">
+                        <label for="phone">رقم الموبايل</label>
+                        <input id="phone" type="tel" placeholder="01xxxxxxxxx">
+                    </div>
+                    <div class="field">
+                        <label for="address">العنوان (للتوصيل)</label>
+                        <textarea id="address" placeholder="الحي - الشارع - علامة مميزة"></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="notes">ملاحظات على الطلب</label>
+                        <textarea id="notes" placeholder="مثال: من غير بصل، صوص زيادة..."></textarea>
+                    </div>
+
+                    <div class="empty-note" id="empty-note">السلة فاضية — اختار أصنافك من فوق 👆</div>
                 </div>
 
             </div>
         </section>
 
-        </section>
-
-        <!-- قسم آراء العملاء -->
         <section style="margin-bottom: 80px;">
             <h2 class="section-title">إيه رأي عملائنا فينا؟</h2>
             <div class="testimonials-container">
-
                 <div class="testimonial-card">
                     <div class="stars">★★★★★</div>
                     <p class="client-review">"أحلى فرايد تشيكن دوقته بجد، القرمشة رهيبة والصوصات حكاية، وخاصة الريزبو
                         خطير!"</p>
                     <div class="client-name">أحمد محمود</div>
                 </div>
-
                 <div class="testimonial-card">
                     <div class="stars">★★★★★</div>
-                    <p class="client-review">"الخدمة ممتازة والأكل بيوصل سخن ومقرمش كأنه لسه طالع من الزيت. تس ايدكم يا
-                        فرايداي."</p>
+                    <p class="client-review">"الخدمة ممتازة والأكل بيوصل سخن ومقرمش كأنه لسه طالع من الزيت. تسلم ايدكم
+                        يا فرايداي."</p>
                     <div class="client-name">محمد إبراهيم</div>
                 </div>
-
                 <div class="testimonial-card">
                     <div class="stars">★★★★★</div>
                     <p class="client-review">"الكميات محترمة جداً وتشبع، والدبل برجر ده قصة لوحده. بالتوفيق دائماً!"</p>
                     <div class="client-name">محمود السيد</div>
                 </div>
-
             </div>
         </section>
 
-        <!-- قسم موقعنا على الخريطة -->
         <section style="margin-bottom: 80px;">
             <h2 class="section-title">زورنا في فرعنا</h2>
             <div class="map-section">
@@ -826,11 +818,9 @@
             </div>
         </section>
 
-        <!-- قسم الفروع -->
         <section>
             <h2 class="section-title">فروعنا جاهزة لخدمتك</h2>
             <div class="branches-container">
-                <!-- فرع المحمودية -->
                 <div class="branch-card">
                     <h3>فرع المحمودية</h3>
                     <p>📍 شارع المنشية - أمام السنترال</p>
@@ -839,8 +829,6 @@
                         <span class="phone">01200208494</span>
                     </div>
                 </div>
-
-                <!-- فرع رشيد -->
                 <div class="branch-card">
                     <h3>فرع رشيد</h3>
                     <p>📍 كورنيش رشيد - بجوار النادي الاجتماعي</p>
@@ -853,19 +841,325 @@
         </section>
     </div>
 
-    <!-- الفوتر -->
+    <div class="cart-bar">
+        <div class="cart-info">
+            <span id="cart-count">0 صنف</span>
+            <span class="cart-total">الإجمالي: <span id="cart-total">0</span> ج</span>
+        </div>
+        <button class="btn-order" id="order-btn" disabled>
+            إرسال الطلب عبر واتساب 📲
+        </button>
+    </div>
+
     <footer>
         <div class="social-icons">
             <a href="https://www.facebook.com/share/1DGHj7PRb2/" target="_blank" class="facebook" title="فيسبوك"><i
                     class="fa-brands fa-facebook-f"></i></a>
             <a href="https://www.instagram.com/fry_day.eg?igsh=djdqdXRzOTB4NTR3" target="_blank" class="instagram"
                 title="إنستجرام"><i class="fa-brands fa-instagram"></i></a>
-            <!-- <a href="https://www.tiktok.com" target="_blank" class="tiktok" title="تيك توك"><i
-                    class="fa-brands fa-tiktok"></i></a> -->
         </div>
         <p>جميع الحقوق محفوظة لمطعم <span>FRY DAY</span> &copy; 2026</p>
     </footer>
 
+    <!-- سكربت المنيو الشامل بكل الأصناف والخيارات -->
+    <script>
+        const menuData = {
+            sandwiches: [
+                {
+                    id: 's1',
+                    name: 'زنجر فرايداي',
+                    desc: 'صدور الدجاج المقرمشة الغارقة في صوص فرايداي المميز مع صوص الشيدر والخس والطماطم',
+                    options: [
+                        { label: 'سندوتش فقط', price: 100 },
+                        { label: 'سندوتش + بطاطس', price: 120 },
+                        { label: 'كومبو', price: 130 }
+                    ]
+                },
+                {
+                    id: 's2',
+                    name: 'زنجر تشيز لافرز',
+                    desc: 'صدور الدجاج المقرمشة مع صوص الرانش وصوص اكسترا شيدر والخس والطماطم',
+                    options: [
+                        { label: 'سندوتش فقط', price: 100 },
+                        { label: 'سندوتش + بطاطس', price: 120 },
+                        { label: 'كومبو', price: 130 }
+                    ]
+                },
+                {
+                    id: 's3',
+                    name: 'زنجر هالبينو',
+                    desc: 'صدور الدجاج المقرمشة مع صوص السويت شيلي والشيدر والهالبينو والخس والطماطم',
+                    options: [
+                        { label: 'سندوتش فقط', price: 100 },
+                        { label: 'سندوتش + بطاطس', price: 120 },
+                        { label: 'كومبو', price: 130 }
+                    ]
+                },
+                {
+                    id: 's4',
+                    name: 'زنجر كلاسيك',
+                    desc: 'صدور الدجاج المقرمشة مع صوص الشيدر والمايونيز والخس والطماطم',
+                    options: [
+                        { label: 'سندوتش فقط', price: 95 },
+                        { label: 'سندوتش + بطاطس', price: 115 },
+                        { label: 'كومبو', price: 125 }
+                    ]
+                }
+            ],
+            meals: [
+                {
+                    id: 'm1',
+                    name: 'ربع فرخة بروستيد',
+                    desc: '2 قطعة دجاج - بطاطس - 1 خبز - 1 ثومية - 1 كاتشب',
+                    options: [
+                        { label: 'ورك', price: 120 },
+                        { label: 'صدر', price: 130 }
+                    ]
+                },
+                {
+                    id: 'm2',
+                    name: 'وجبة البيك',
+                    desc: '4 قطعة دجاج - بطاطس - 2 خبز - 2 ثومية - 2 كاتشب - كولسلو',
+                    price: 225
+                },
+                {
+                    id: 'm3',
+                    name: 'وجبة زنجر 3 قطع',
+                    desc: 'بطاطس - 1 أرز - 1 خبز - 1 ثومية - كاتشب',
+                    price: 145
+                },
+                {
+                    id: 'm4',
+                    name: 'وجبة زنجر 5 قطع',
+                    desc: 'بطاطس - 1 أرز - 1 خبز - 1 ثومية - كاتشب',
+                    price: 200
+                },
+                {
+                    id: 'm5',
+                    name: 'بوكس القرمشة',
+                    desc: 'ميني ساندويتش فرايد تشيكن بصوصات مختلفة مع كاتشب وبطاطس محمرة',
+                    price: 175
+                }
+            ],
+            fatta: [
+                {
+                    id: 'f1',
+                    name: 'فتة زنجر باربيكيو',
+                    desc: 'أرز - باربيكيو - زنجر',
+                    options: [
+                        { label: 'صغير', price: 100 },
+                        { label: 'كبير', price: 140 }
+                    ]
+                },
+                {
+                    id: 'f2',
+                    name: 'فتة زنجر بصوص الشيدر',
+                    desc: 'أرز - صوص الشيدر - زنجر',
+                    options: [
+                        { label: 'صغير', price: 100 },
+                        { label: 'كبير', price: 140 }
+                    ]
+                },
+                {
+                    id: 'f3',
+                    name: 'فتة زنجر بصوص الرانش',
+                    desc: 'أرز - صوص الرانش - زنجر',
+                    options: [
+                        { label: 'صغير', price: 100 },
+                        { label: 'كبير', price: 140 }
+                    ]
+                },
+                {
+                    id: 'f4',
+                    name: 'فتة زنجر بصوص السويت شيلي',
+                    desc: 'أرز - صوص السويت شيلي - زنجر',
+                    options: [
+                        { label: 'صغير', price: 100 },
+                        { label: 'كبير', price: 140 }
+                    ]
+                }
+            ],
+            extras: [
+                { id: 'e1', name: 'قطعة استربس', desc: 'قطعة دجاج استربس إضافية', price: 35 },
+                { id: 'e2', name: 'أرز بسمتي', desc: 'طبق أرز مبهر', price: 25 },
+                { id: 'e3', name: 'صوص شيدر', desc: 'باكيت صوص شيدر', price: 30 },
+                { id: 'e4', name: 'سويت شيلي', desc: 'باكيت صوص سويت شيلي', price: 25 },
+                { id: 'e5', name: 'باربيكيو', desc: 'باكيت صوص باربيكيو', price: 20 },
+                { id: 'e6', name: 'رانش', desc: 'باكيت صوص رانش', price: 25 },
+                { id: 'e7', name: 'باكيت بطاطس', desc: 'بطاطس مقرمشة', price: 30 },
+                { id: 'e8', name: 'تشيزي فرايز', desc: 'بطاطس بصوص الشيدر', price: 50 },
+                { id: 'e9', name: 'كول سلو', desc: 'سلطة كولسلو', price: 15 },
+                { id: 'e10', name: 'عيش كايزر', desc: '1 عيش كايزر', price: 5 },
+                { id: 'e11', name: 'ثومية', desc: 'طبق ثومية', price: 10 }
+            ]
+        };
+
+        const cart = {};
+
+        function renderMenu() {
+            for (const category in menuData) {
+                const container = document.getElementById(`menu-${category}`);
+                if (!container) continue;
+
+                container.innerHTML = menuData[category].map(item => {
+                    let priceDisplay = '';
+                    let optionsHtml = '';
+
+                    if (item.options) {
+                        optionsHtml = `<select class="item-options-select" id="opt-${item.id}" onchange="updateItemPrice('${item.id}')">
+                            ${item.options.map((opt, idx) => `<option value="${idx}">${opt.label} - ${opt.price} ج</option>`).join('')}
+                        </select>`;
+                        priceDisplay = `<div class="item-price" id="price-${item.id}">${item.options[0].price} ج</div>`;
+                    } else {
+                        priceDisplay = `<div class="item-price" id="price-${item.id}">${item.price} ج</div>`;
+                    }
+
+                    return `
+                        <div class="menu-card">
+                            <div class="item-info">
+                                <h4>${item.name}</h4>
+                                <p>${item.desc}</p>
+                                ${optionsHtml}
+                                ${priceDisplay}
+                            </div>
+                            <div class="item-controls">
+                                <button class="qty-btn" onclick="updateQty('${item.id}', -1)">-</button>
+                                <span class="qty-display" id="qty-${item.id}">${cart[item.id] ? cart[item.id].qty : 0}</span>
+                                <button class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function getItemCurrentPrice(item) {
+            if (item.options) {
+                const selectElement = document.getElementById(`opt-${item.id}`);
+                const selectedIndex = selectElement ? selectElement.value : 0;
+                return {
+                    price: item.options[selectedIndex].price,
+                    optionLabel: item.options[selectedIndex].label
+                };
+            }
+            return { price: item.price, optionLabel: '' };
+        }
+
+        function updateItemPrice(id) {
+            let foundItem = null;
+            for (const cat in menuData) {
+                const match = menuData[cat].find(i => i.id === id);
+                if (match) { foundItem = match; break; }
+            }
+            if (foundItem && foundItem.options) {
+                const selectElement = document.getElementById(`opt-${id}`);
+                const priceDiv = document.getElementById(`price-${id}`);
+                const selectedOpt = foundItem.options[selectElement.value];
+                priceDiv.textContent = `${selectedOpt.price} ج`;
+
+                if (cart[id]) {
+                    cart[id].price = selectedOpt.price;
+                    cart[id].optionLabel = selectedOpt.label;
+                    updateCartSummary();
+                }
+            }
+        }
+
+        function updateQty(id, change) {
+            let foundItem = null;
+            for (const cat in menuData) {
+                const match = menuData[cat].find(i => i.id === id);
+                if (match) { foundItem = match; break; }
+            }
+            if (!foundItem) return;
+
+            const currentDetails = getItemCurrentPrice(foundItem);
+
+            if (!cart[id]) {
+                if (change > 0) {
+                    cart[id] = {
+                        name: foundItem.name,
+                        price: currentDetails.price,
+                        optionLabel: currentDetails.optionLabel,
+                        qty: change
+                    };
+                }
+            } else {
+                cart[id].price = currentDetails.price;
+                cart[id].optionLabel = currentDetails.optionLabel;
+                cart[id].qty += change;
+                if (cart[id].qty <= 0) {
+                    delete cart[id];
+                }
+            }
+
+            const qtySpan = document.getElementById(`qty-${id}`);
+            if (qtySpan) qtySpan.textContent = cart[id] ? cart[id].qty : 0;
+
+            updateCartSummary();
+        }
+
+        function updateCartSummary() {
+            let totalCount = 0;
+            let totalPrice = 0;
+
+            for (const id in cart) {
+                totalCount += cart[id].qty;
+                totalPrice += cart[id].qty * cart[id].price;
+            }
+
+            document.getElementById('cart-count').textContent = `${totalCount} صنف`;
+            document.getElementById('cart-total').textContent = totalPrice;
+
+            const orderBtn = document.getElementById('order-btn');
+            const emptyNote = document.getElementById('empty-note');
+
+            if (totalCount > 0) {
+                orderBtn.removeAttribute('disabled');
+                if (emptyNote) emptyNote.style.display = 'none';
+            } else {
+                orderBtn.setAttribute('disabled', 'true');
+                if (emptyNote) emptyNote.style.display = 'block';
+            }
+        }
+
+        document.getElementById('order-btn').addEventListener('click', () => {
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const notes = document.getElementById('notes').value.trim();
+            const branch = document.querySelector('input[name="branch"]:checked').value;
+
+            if (!name || !phone) {
+                alert('من فضلك اكتب الاسم ورقم الموبايل قبل إرسال الطلب.');
+                return;
+            }
+
+            let message = `*طلب جديد من موقع FRY DAY 🍔*\n\n`;
+            message += `📍 *الفرع:* ${branch}\n`;
+            message += `👤 *الاسم:* ${name}\n`;
+            message += `📱 *الموبايل:* ${phone}\n`;
+            if (address) message += `🏠 *العنوان:* ${address}\n`;
+            if (notes) message += `📝 *ملاحظات:* ${notes}\n\n`;
+            message += `🛒 *الأصناف المطلوبة:*\n`;
+
+            let totalPrice = 0;
+            for (const id in cart) {
+                const item = cart[id];
+                const itemTotal = item.qty * item.price;
+                const optText = item.optionLabel ? ` (${item.optionLabel})` : '';
+                totalPrice += itemTotal;
+                message += `• ${item.name}${optText} (×${item.qty}) - ${itemTotal} ج\n`;
+            }
+
+            message += `\n💰 *الإجمالي الكلي:* ${totalPrice} جنيه`;
+
+            const whatsappUrl = `https://wa.me/201093901919?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        });
+
+        window.onload = renderMenu;
+    </script>
 </body>
 
 </html>
