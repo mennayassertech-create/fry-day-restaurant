@@ -1135,6 +1135,12 @@
                 return;
             }
 
+            // تحديد رقم الواتساب تلقائياً حسب الفرع المختار
+            let whatsappNumber = '201093901919'; // رقم فرع المحمودية
+            if (branch === 'فرع رشيد') {
+                whatsappNumber = '201272021419'; // رقم فرع رشيد
+            }
+
             let message = `*طلب جديد من موقع FRY DAY 🍔*\n\n`;
             message += `📍 *الفرع:* ${branch}\n`;
             message += `👤 *الاسم:* ${name}\n`;
@@ -1154,9 +1160,12 @@
 
             message += `\n💰 *الإجمالي الكلي:* ${totalPrice} جنيه`;
 
-            const whatsappUrl = `https://wa.me/201093901919?text=${encodeURIComponent(message)}`;
+            // إرسال الرسالة لرقم الفرع الصحيح
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
             window.open(whatsappUrl, '_blank');
         });
+
+
 
         window.onload = renderMenu;
     </script>
